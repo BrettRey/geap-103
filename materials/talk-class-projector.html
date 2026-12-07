@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEAP 103 talk class</title>
+<style>
+  :root { --u: min(1vh, 0.5625vw); --ink: #16202e; --muted: #4a5568; --accent: #800020; --rule: #e3dcdf;
+    --chip: #f4eff0; --bg: #ffffff; --you: #1d4e89; --youbg: #eef3f9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; background: var(--bg); color: var(--ink); overflow: hidden;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  section { display: none; height: 100vh; flex-direction: column; padding: 3vh 4vw 2.4vh; }
+  section.on { display: flex; }
+  header { display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 0.35vh solid var(--accent); padding-bottom: 1.1vh; margin-bottom: 1.6vh; }
+  h1 { font-size: calc(4.6 * var(--u)); color: var(--accent); font-weight: 700; }
+  header p { font-size: calc(2.3 * var(--u)); color: var(--muted); }
+  .body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+  .foot { display: flex; justify-content: space-between; font-size: calc(1.6 * var(--u)); color: #9aa3ad; margin-top: 0.8vh; }
+  b.w { color: var(--accent); }
+  a { color: inherit; text-decoration-thickness: 0.15vh; text-underline-offset: 0.3vh; }
+  .btn { font-weight: 700; background: var(--chip); border: 0.2vh solid var(--rule); border-radius: 0.8vh; padding: 0 0.5vw; white-space: nowrap; }
+  .say { display: block; margin-top: 0.8vh; background: var(--youbg); border-left: 0.6vh solid var(--you); padding: 0.8vh 1vw; font-size: 0.94em; }
+  .lead { font-size: calc(3.1 * var(--u)); line-height: 1.3; color: var(--muted); margin-bottom: 1.4vh; }
+  .big { font-size: calc(5 * var(--u)); line-height: 1.25; font-weight: 600; }
+  .big + .big { margin-top: 3vh; }
+  .mid { font-size: calc(3.6 * var(--u)); line-height: 1.3; margin-top: 3vh; color: var(--muted); }
+  .answer { font-size: calc(4 * var(--u)); line-height: 1.3; margin-top: 5vh; color: var(--accent); font-weight: 600; }
+  .small { font-size: calc(2.4 * var(--u)); color: var(--muted); margin-top: 1vh; }
+  .check { font-size: calc(2.7 * var(--u)); line-height: 1.3; background: var(--chip); border-radius: 1.2vh; padding: 1.1vh 1.4vw; margin-top: 1.2vh; }
+  .check b { color: var(--accent); }
+  ol.steps { list-style: none; counter-reset: s; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
+  ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 6vh 1fr; font-size: calc(3.2 * var(--u)); line-height: 1.3; }
+  ol.steps > li::before { content: counter(s); font-size: calc(4.2 * var(--u)); font-weight: 700; color: var(--accent); line-height: 1.05; }
+  ol.steps.dense > li { font-size: calc(2.85 * var(--u)); line-height: 1.27; }
+  ul.find3 { margin: 0.6vh 0 0 2vw; }
+  ul.find3 { list-style: disc; }
+  ul.find3 li { display: list-item; }
+  ol.qs { list-style: none; counter-reset: q; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
+  ol.qs li { counter-increment: q; display: grid; grid-template-columns: 6vh 1fr; font-size: calc(3.9 * var(--u)); line-height: 1.28; font-weight: 600; }
+  ol.qs li::before { content: counter(q); font-size: calc(4.4 * var(--u)); font-weight: 700; color: var(--accent); line-height: 1.1; }
+  ol.find { flex: 1; min-height: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr);
+    grid-auto-flow: column; column-gap: 3.5vw; row-gap: 1vh; }
+  ol.find li { display: grid; grid-template-columns: 5vh 1fr; align-content: center; }
+  ol.find .n { font-size: calc(3.9 * var(--u)); font-weight: 700; color: var(--accent); line-height: 1.15; }
+  ol.find .q { font-size: calc(3.05 * var(--u)); line-height: 1.22; font-weight: 600; }
+  ol.find .more { grid-column: 2; font-size: calc(2.4 * var(--u)); line-height: 1.25; color: var(--muted); margin-top: 0.4vh; }
+  ol.find .more b { color: var(--ink); font-weight: 600; }
+  .topic { font-size: calc(4 * var(--u)); line-height: 1.25; font-weight: 700; color: var(--accent); margin: 0.4vh 0 1vh; }
+  .timer { display: flex; align-items: center; gap: 1.2vw; margin-top: 1vh; }
+  .timer .clock { font-size: calc(6 * var(--u)); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 14vw; }
+  .timer .clock.done { color: var(--accent); }
+  .timer button { font: inherit; font-size: calc(2.6 * var(--u)); padding: 0.6vh 1vw; border-radius: 1vh; border: 0.2vh solid var(--rule);
+    background: var(--chip); cursor: pointer; }
+  .sort { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3vw; }
+  ol.cards { list-style: none; counter-reset: c; display: flex; flex-direction: column; justify-content: space-evenly; }
+  ol.cards li { counter-increment: c; display: grid; grid-template-columns: 5vh 1fr; font-size: calc(2.6 * var(--u)); line-height: 1.2; }
+  ol.cards li::before { content: counter(c); font-weight: 700; color: var(--accent); }
+  .right { display: flex; flex-direction: column; justify-content: center; }
+  .piles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1vw; margin-bottom: 2.4vh; }
+  .piles div { border: 0.4vh solid var(--accent); border-radius: 1.4vh; padding: 2vh 0.8vw; text-align: center; font-weight: 700;
+    font-size: calc(2.7 * var(--u)); line-height: 1.2; min-height: 14vh; display: flex; align-items: center; justify-content: center; }
+  .piles div:nth-child(2) { border-color: var(--you); } .piles div:nth-child(3) { border-color: #4a5568; }
+  .rule { font-size: calc(2.9 * var(--u)); line-height: 1.3; margin-top: 1.4vh; }
+  .phrases { display: flex; flex-wrap: wrap; gap: 1vw; margin-top: 1vh; }
+  .phrases > b { align-self: center; font-size: calc(2.7 * var(--u)); color: var(--accent); }
+  .jobs { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6vh 2vw; }
+  .jobs div { background: var(--chip); border-radius: 1.4vh; padding: 2vh 1.6vw; font-size: calc(3.1 * var(--u)); line-height: 1.3; display: flex; flex-direction: column; justify-content: center; }
+  .jobs b { font-size: calc(4 * var(--u)); color: var(--accent); margin-bottom: 0.6vh; }
+  .arrive { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 52vh; column-gap: 4vw; align-items: center; }
+  .arrive ol.steps { height: 100%; }
+  .qr svg { display: block; width: 50vh; height: 50vh; }
+  .qr p { font-size: calc(2.3 * var(--u)); font-weight: 700; text-align: center; margin-top: 1vh; }
+  .mixfoot { display: grid; grid-template-columns: 1fr auto; column-gap: 2vw; align-items: end; }
+  .qr.mini svg { width: 15vh; height: 15vh; }
+  .phrases span { background: var(--youbg); border-left: 0.6vh solid var(--you); padding: 0.8vh 1vw; font-size: calc(2.7 * var(--u)); }
+</style>
+</head>
+<body>
+<section>
+  <header><h1>Today we talk</h1><p>While you arrive</p></header>
+  <div class="arrive">
+    <ol class="steps">
+      <li><div>Scan the code with your phone, or open <b>brettrey.github.io/geap-103/talk</b></div></li>
+      <li><div>Walk around. Ask a classmate a question from your phone, then ask more.</div></li>
+      <li><div>Type their <b>name</b> and <b>one word</b> to remember what they said.</div></li>
+    </ol>
+    <div class="qr"><svg class="qrsvg" viewBox="0 0 33 33" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<g id="QRcode">
+		<rect x="0" y="0" width="33" height="33" fill="#ffffff"/>
+		<path style="stroke:#000000" transform="translate(2,2.5)" d="M0,0h1M1,0h1M2,0h1M3,0h1M4,0h1M5,0h1M6,0h1M10,0h1M12,0h1M14,0h1M16,0h1M18,0h1M19,0h1M20,0h1M22,0h1M23,0h1M24,0h1M25,0h1M26,0h1M27,0h1M28,0h1M0,1h1M6,1h1M8,1h1M10,1h1M14,1h1M15,1h1M16,1h1M17,1h1M18,1h1M20,1h1M22,1h1M28,1h1M0,2h1M2,2h1M3,2h1M4,2h1M6,2h1M12,2h1M16,2h1M18,2h1M20,2h1M22,2h1M24,2h1M25,2h1M26,2h1M28,2h1M0,3h1M2,3h1M3,3h1M4,3h1M6,3h1M8,3h1M9,3h1M10,3h1M12,3h1M13,3h1M14,3h1M17,3h1M18,3h1M20,3h1M22,3h1M24,3h1M25,3h1M26,3h1M28,3h1M0,4h1M2,4h1M3,4h1M4,4h1M6,4h1M9,4h1M17,4h1M18,4h1M19,4h1M20,4h1M22,4h1M24,4h1M25,4h1M26,4h1M28,4h1M0,5h1M6,5h1M8,5h1M9,5h1M11,5h1M12,5h1M15,5h1M16,5h1M17,5h1M22,5h1M28,5h1M0,6h1M1,6h1M2,6h1M3,6h1M4,6h1M5,6h1M6,6h1M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M23,6h1M24,6h1M25,6h1M26,6h1M27,6h1M28,6h1M9,7h1M10,7h1M11,7h1M14,7h1M18,7h1M0,8h1M1,8h1M2,8h1M3,8h1M4,8h1M6,8h1M7,8h1M8,8h1M9,8h1M11,8h1M13,8h1M14,8h1M15,8h1M16,8h1M17,8h1M19,8h1M21,8h1M23,8h1M25,8h1M27,8h1M0,9h1M1,9h1M2,9h1M3,9h1M5,9h1M8,9h1M10,9h1M12,9h1M13,9h1M17,9h1M18,9h1M19,9h1M20,9h1M22,9h1M23,9h1M24,9h1M28,9h1M0,10h1M1,10h1M2,10h1M3,10h1M5,10h1M6,10h1M7,10h1M10,10h1M14,10h1M15,10h1M18,10h1M24,10h1M0,11h1M2,11h1M3,11h1M7,11h1M12,11h1M15,11h1M20,11h1M21,11h1M23,11h1M24,11h1M25,11h1M27,11h1M0,12h1M2,12h1M3,12h1M4,12h1M6,12h1M7,12h1M8,12h1M9,12h1M10,12h1M12,12h1M13,12h1M14,12h1M15,12h1M16,12h1M17,12h1M20,12h1M23,12h1M25,12h1M26,12h1M1,13h1M2,13h1M3,13h1M4,13h1M7,13h1M8,13h1M9,13h1M13,13h1M17,13h1M18,13h1M19,13h1M20,13h1M22,13h1M23,13h1M24,13h1M28,13h1M0,14h1M4,14h1M5,14h1M6,14h1M7,14h1M8,14h1M9,14h1M10,14h1M11,14h1M12,14h1M13,14h1M15,14h1M16,14h1M17,14h1M20,14h1M21,14h1M23,14h1M24,14h1M25,14h1M26,14h1M3,15h1M4,15h1M7,15h1M8,15h1M10,15h1M11,15h1M14,15h1M15,15h1M21,15h1M22,15h1M23,15h1M24,15h1M27,15h1M0,16h1M5,16h1M6,16h1M8,16h1M11,16h1M15,16h1M16,16h1M17,16h1M18,16h1M19,16h1M25,16h1M26,16h1M0,17h1M3,17h1M4,17h1M5,17h1M7,17h1M10,17h1M12,17h1M13,17h1M17,17h1M18,17h1M19,17h1M20,17h1M21,17h1M22,17h1M23,17h1M24,17h1M26,17h1M28,17h1M0,18h1M2,18h1M4,18h1M6,18h1M8,18h1M9,18h1M10,18h1M13,18h1M14,18h1M15,18h1M16,18h1M17,18h1M20,18h1M26,18h1M0,19h1M3,19h1M8,19h1M10,19h1M12,19h1M13,19h1M15,19h1M16,19h1M19,19h1M20,19h1M24,19h1M27,19h1M0,20h1M2,20h1M4,20h1M5,20h1M6,20h1M7,20h1M8,20h1M9,20h1M10,20h1M12,20h1M14,20h1M17,20h1M20,20h1M21,20h1M22,20h1M23,20h1M24,20h1M26,20h1M27,20h1M28,20h1M8,21h1M9,21h1M10,21h1M18,21h1M20,21h1M24,21h1M25,21h1M26,21h1M27,21h1M28,21h1M0,22h1M1,22h1M2,22h1M3,22h1M4,22h1M5,22h1M6,22h1M8,22h1M9,22h1M10,22h1M11,22h1M12,22h1M15,22h1M17,22h1M19,22h1M20,22h1M22,22h1M24,22h1M25,22h1M26,22h1M0,23h1M6,23h1M9,23h1M10,23h1M11,23h1M14,23h1M15,23h1M19,23h1M20,23h1M24,23h1M27,23h1M0,24h1M2,24h1M3,24h1M4,24h1M6,24h1M8,24h1M9,24h1M10,24h1M11,24h1M15,24h1M16,24h1M17,24h1M20,24h1M21,24h1M22,24h1M23,24h1M24,24h1M26,24h1M27,24h1M28,24h1M0,25h1M2,25h1M3,25h1M4,25h1M6,25h1M8,25h1M9,25h1M12,25h1M13,25h1M14,25h1M16,25h1M18,25h1M20,25h1M23,25h1M25,25h1M26,25h1M27,25h1M28,25h1M0,26h1M2,26h1M3,26h1M4,26h1M6,26h1M8,26h1M10,26h1M13,26h1M14,26h1M15,26h1M16,26h1M19,26h1M20,26h1M22,26h1M23,26h1M24,26h1M25,26h1M26,26h1M27,26h1M0,27h1M6,27h1M8,27h1M12,27h1M13,27h1M15,27h1M20,27h1M21,27h1M22,27h1M25,27h1M27,27h1M0,28h1M1,28h1M2,28h1M3,28h1M4,28h1M5,28h1M6,28h1M8,28h1M9,28h1M12,28h1M14,28h1M15,28h1M17,28h1M24,28h1M26,28h1"/>
+	</g>
+</svg><p>brettrey.github.io/geap-103/talk</p></div>
+  </div>
+  <p class="check"><b>All day:</b> talk with as many classmates as you can.</p>
+</section>
+<section>
+  <header><h1>Find someone who…</h1><p>On your phone</p></header>
+  <ol class="find">
+    <li><span class="n">1</span><span class="q">Find someone who made something this term that they use.</span><span class="more"><b>Ask more:</b> What is it? How often do they use it?</span></li>
+    <li><span class="n">2</span><span class="q">Find someone who saw an AI make a big mistake.</span><span class="more"><b>Ask more:</b> What happened? How did they know?</span></li>
+    <li><span class="n">3</span><span class="q">Find someone who would never let an AI do something.</span><span class="more"><b>Ask more:</b> What? Why not?</span></li>
+    <li><span class="n">4</span><span class="q">Find someone who changed their mind about AI this term.</span><span class="more"><b>Ask more:</b> What did they think before? What changed it?</span></li>
+    <li><span class="n">5</span><span class="q">Find someone who can teach you a word from their language that English doesn&#x27;t have.</span><span class="more"><b>Ask more:</b> What does it mean? When do people say it?</span></li>
+    <li><span class="n">6</span><span class="q">Find someone who has a plan for next year.</span><span class="more"><b>Ask more:</b> Will AI be part of it?</span></li>
+    <li><span class="n">7</span><span class="q">Find someone who thinks AI will change a job they know.</span><span class="more"><b>Ask more:</b> Which job? Better or worse?</span></li>
+    <li><span class="n">8</span><span class="q">Find someone who learned something from a classmate this term.</span><span class="more"><b>Ask more:</b> What was it?</span></li>
+  </ol>
+  <div class="mixfoot">
+    <div><p class="check">Type their <b>name</b> and <b>one word</b>. Use each person only once. <b>First to five names:</b> you choose the bots for the first round of Gem Run at the end of class.</p>
+    <p class="small"><b>Just arrived?</b> Scan the code and start.</p></div>
+    <div class="qr mini"><svg class="qrsvg" viewBox="0 0 33 33" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<g id="QRcode">
+		<rect x="0" y="0" width="33" height="33" fill="#ffffff"/>
+		<path style="stroke:#000000" transform="translate(2,2.5)" d="M0,0h1M1,0h1M2,0h1M3,0h1M4,0h1M5,0h1M6,0h1M10,0h1M12,0h1M14,0h1M16,0h1M18,0h1M19,0h1M20,0h1M22,0h1M23,0h1M24,0h1M25,0h1M26,0h1M27,0h1M28,0h1M0,1h1M6,1h1M8,1h1M10,1h1M14,1h1M15,1h1M16,1h1M17,1h1M18,1h1M20,1h1M22,1h1M28,1h1M0,2h1M2,2h1M3,2h1M4,2h1M6,2h1M12,2h1M16,2h1M18,2h1M20,2h1M22,2h1M24,2h1M25,2h1M26,2h1M28,2h1M0,3h1M2,3h1M3,3h1M4,3h1M6,3h1M8,3h1M9,3h1M10,3h1M12,3h1M13,3h1M14,3h1M17,3h1M18,3h1M20,3h1M22,3h1M24,3h1M25,3h1M26,3h1M28,3h1M0,4h1M2,4h1M3,4h1M4,4h1M6,4h1M9,4h1M17,4h1M18,4h1M19,4h1M20,4h1M22,4h1M24,4h1M25,4h1M26,4h1M28,4h1M0,5h1M6,5h1M8,5h1M9,5h1M11,5h1M12,5h1M15,5h1M16,5h1M17,5h1M22,5h1M28,5h1M0,6h1M1,6h1M2,6h1M3,6h1M4,6h1M5,6h1M6,6h1M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M23,6h1M24,6h1M25,6h1M26,6h1M27,6h1M28,6h1M9,7h1M10,7h1M11,7h1M14,7h1M18,7h1M0,8h1M1,8h1M2,8h1M3,8h1M4,8h1M6,8h1M7,8h1M8,8h1M9,8h1M11,8h1M13,8h1M14,8h1M15,8h1M16,8h1M17,8h1M19,8h1M21,8h1M23,8h1M25,8h1M27,8h1M0,9h1M1,9h1M2,9h1M3,9h1M5,9h1M8,9h1M10,9h1M12,9h1M13,9h1M17,9h1M18,9h1M19,9h1M20,9h1M22,9h1M23,9h1M24,9h1M28,9h1M0,10h1M1,10h1M2,10h1M3,10h1M5,10h1M6,10h1M7,10h1M10,10h1M14,10h1M15,10h1M18,10h1M24,10h1M0,11h1M2,11h1M3,11h1M7,11h1M12,11h1M15,11h1M20,11h1M21,11h1M23,11h1M24,11h1M25,11h1M27,11h1M0,12h1M2,12h1M3,12h1M4,12h1M6,12h1M7,12h1M8,12h1M9,12h1M10,12h1M12,12h1M13,12h1M14,12h1M15,12h1M16,12h1M17,12h1M20,12h1M23,12h1M25,12h1M26,12h1M1,13h1M2,13h1M3,13h1M4,13h1M7,13h1M8,13h1M9,13h1M13,13h1M17,13h1M18,13h1M19,13h1M20,13h1M22,13h1M23,13h1M24,13h1M28,13h1M0,14h1M4,14h1M5,14h1M6,14h1M7,14h1M8,14h1M9,14h1M10,14h1M11,14h1M12,14h1M13,14h1M15,14h1M16,14h1M17,14h1M20,14h1M21,14h1M23,14h1M24,14h1M25,14h1M26,14h1M3,15h1M4,15h1M7,15h1M8,15h1M10,15h1M11,15h1M14,15h1M15,15h1M21,15h1M22,15h1M23,15h1M24,15h1M27,15h1M0,16h1M5,16h1M6,16h1M8,16h1M11,16h1M15,16h1M16,16h1M17,16h1M18,16h1M19,16h1M25,16h1M26,16h1M0,17h1M3,17h1M4,17h1M5,17h1M7,17h1M10,17h1M12,17h1M13,17h1M17,17h1M18,17h1M19,17h1M20,17h1M21,17h1M22,17h1M23,17h1M24,17h1M26,17h1M28,17h1M0,18h1M2,18h1M4,18h1M6,18h1M8,18h1M9,18h1M10,18h1M13,18h1M14,18h1M15,18h1M16,18h1M17,18h1M20,18h1M26,18h1M0,19h1M3,19h1M8,19h1M10,19h1M12,19h1M13,19h1M15,19h1M16,19h1M19,19h1M20,19h1M24,19h1M27,19h1M0,20h1M2,20h1M4,20h1M5,20h1M6,20h1M7,20h1M8,20h1M9,20h1M10,20h1M12,20h1M14,20h1M17,20h1M20,20h1M21,20h1M22,20h1M23,20h1M24,20h1M26,20h1M27,20h1M28,20h1M8,21h1M9,21h1M10,21h1M18,21h1M20,21h1M24,21h1M25,21h1M26,21h1M27,21h1M28,21h1M0,22h1M1,22h1M2,22h1M3,22h1M4,22h1M5,22h1M6,22h1M8,22h1M9,22h1M10,22h1M11,22h1M12,22h1M15,22h1M17,22h1M19,22h1M20,22h1M22,22h1M24,22h1M25,22h1M26,22h1M0,23h1M6,23h1M9,23h1M10,23h1M11,23h1M14,23h1M15,23h1M19,23h1M20,23h1M24,23h1M27,23h1M0,24h1M2,24h1M3,24h1M4,24h1M6,24h1M8,24h1M9,24h1M10,24h1M11,24h1M15,24h1M16,24h1M17,24h1M20,24h1M21,24h1M22,24h1M23,24h1M24,24h1M26,24h1M27,24h1M28,24h1M0,25h1M2,25h1M3,25h1M4,25h1M6,25h1M8,25h1M9,25h1M12,25h1M13,25h1M14,25h1M16,25h1M18,25h1M20,25h1M23,25h1M25,25h1M26,25h1M27,25h1M28,25h1M0,26h1M2,26h1M3,26h1M4,26h1M6,26h1M8,26h1M10,26h1M13,26h1M14,26h1M15,26h1M16,26h1M19,26h1M20,26h1M22,26h1M23,26h1M24,26h1M25,26h1M26,26h1M27,26h1M0,27h1M6,27h1M8,27h1M12,27h1M13,27h1M15,27h1M20,27h1M21,27h1M22,27h1M25,27h1M27,27h1M0,28h1M1,28h1M2,28h1M3,28h1M4,28h1M5,28h1M6,28h1M8,28h1M9,28h1M12,28h1M14,28h1M15,28h1M17,28h1M24,28h1M26,28h1"/>
+	</g>
+</svg></div>
+  </div>
+</section>
+<section>
+  <header><h1>Tell your story three times</h1><p>Two lines · a new partner each time</p></header>
+  <p class="topic">The best <i>or</i> the worst thing you made this term, or a time you used any AI, anywhere. What did the AI do?</p>
+  <ol class="steps dense">
+    <li><div>Make <b>two lines</b>, facing each other. I'll help you make the lines.</div></li>
+    <li><div><b>Line A</b> talks for 4 minutes. <b>Line B</b> listens and asks questions. Then swap.</div></li>
+    <li><div>Line A moves one place. New partner: <b>3 minutes</b> each. Then move again: <b>2 minutes</b> each. Your story gets better every time.</div></li>
+  </ol>
+  <div class="phrases"><b>Listeners ask:</b><span>What did you ask the AI?</span><span>What went wrong?</span><span>What would you do next time?</span></div>
+  <div class="timer"><span class="clock">4:00</span><button data-t="240">4 min</button><button data-t="180">3 min</button><button data-t="120">2 min</button></div>
+  <p class="small"><b>Just arrived?</b> Join the end of a line.</p>
+</section>
+<section>
+  <header><h1>Your group</h1><p>For the rest of the class</p></header>
+  <div class="body">
+    <p class="big">I'll make the groups of four.</p>
+    <p class="mid">Count off when I say: all the 1s are a group, all the 2s, and so on.</p>
+    <p class="mid">You stay in this group until the end.</p>
+  </div>
+</section>
+<section>
+  <header><h1>What is AI good for?</h1><p>Your group</p></header>
+  <div class="sort">
+    <ol class="cards">
+      <li>Explain an email from your landlord</li>
+      <li>Tell you what a letter from an office wants you to do</li>
+      <li>Explain instructions from a clinic</li>
+      <li>Fix the English in a job application</li>
+      <li>Check a monthly budget</li>
+      <li>Translate a saying from your language</li>
+      <li>Answer a question about your rights as a tenant</li>
+      <li>Do your homework for you</li>
+      <li>Build a small app or game</li>
+      <li>Choose a college program for you</li>
+      <li>Help you practise speaking English</li>
+      <li>Tell you if a news story online is true</li>
+    </ol>
+    <div class="right">
+      <div class="piles">
+    <div>AI does this well</div>
+    <div>AI helps, but check it</div>
+    <div>Don&#x27;t trust AI with this</div>
+      </div>
+      <p class="rule">Count off in your group: 1, 2, 3, 4. Person 1 takes cards <b>1 to 3</b>, person 2 takes <b>4 to 6</b>, person 3 takes <b>7 to 9</b>, person 4 takes <b>10 to 12</b>.</p>
+      <p class="rule">Take turns: say which box your card goes in, and why. From your life, from someone you know, or <span class="say">"I think …, because …"</span></p>
+      <p class="rule">The others agree, or argue. <b>One person</b> marks the boxes on their phone (part 3 of the class page).</p>
+    </div>
+  </div>
+</section>
+<section>
+  <header><h1>Test it</h1><p>Cards 1 to 5</p></header>
+  <p class="lead">Choose <b>3 cards from 1 to 5</b>: the ones your group argued about most. For each test, everyone has a job:</p>
+  <div class="jobs">
+    <div><b>Reader</b>Reads the sample aloud to the group, from their phone.</div>
+    <div><b>Speaker</b>Agrees on a question with the group, then tells the typist what to type.</div>
+    <div><b>Typist</b>Types only what the speaker says, on their phone.</div>
+    <div><b>Checker</b>Reads the AI's answer aloud.</div>
+  </div>
+  <p class="check"><b>Change jobs for every test.</b> Fewer than four people? One person does two jobs.</p>
+</section>
+<section>
+  <header><h1>Test it on a phone</h1><p>The typist's phone</p></header>
+  <ol class="steps dense">
+    <li><div>On the class page (part 4), press <span class="btn">Copy sample A</span> (or B, C, D, E).</div></li>
+    <li><div>Open an <b>AI chat app</b> on the same phone (Copilot, ChatGPT, Gemini, or another) and start a new chat. Paste the sample. Then type the speaker's question.</div></li>
+    <li><div>Compare the AI's answer with the sample. Find:
+      <ul class="find3">
+      <li>Something the AI got <b>right</b>.</li>
+      <li>Something it <b>left out</b>.</li>
+      <li>Something it <b>added</b> that isn't in the sample. (Added isn't always wrong. How could you check?)</li>
+      </ul></div></li>
+  </ol>
+  <p class="check"><b>Card 4, the job application:</b> ask two ways, "Check my English. Keep my meaning." and "Make this better for a job application." Is everything still true about Sam?</p>
+</section>
+<section>
+  <header><h1>Test it with your language</h1><p>Card 6</p></header>
+  <ol class="steps">
+    <li><div>Each person: think of a <b>saying</b> from your language, and explain what it means, in English. (An English saying: <i>Practice makes perfect.</i>)</div></li>
+    <li><div>Give it to an AI: type it in an AI app on your phone, in your language. Ask: <span class="say">What does this saying mean?</span></div></li>
+    <li><div>You judge: does the AI's answer <b>mean the same thing</b>? What did it miss?</div></li>
+    <li><div>Your group decides: which box does card 6 go in?</div></li>
+  </ol>
+</section>
+<section>
+  <header><h1>Move any cards?</h1><p>After your tests</p></header>
+  <div class="body">
+    <p class="big">Did a test change your mind? Move the card. Say why.</p>
+    <p class="big">Get ready to tell the class your <b class="w">biggest surprise</b>.</p>
+    <p class="answer">I'll choose who speaks, so everyone gets ready.</p>
+  </div>
+</section>
+<section>
+  <header><h1>A year from now</h1><p>Pairs in your group</p></header>
+  <ol class="qs">
+    <li>Where will you be a year from now? What will you be doing?</li>
+    <li>What will you use AI for there? What won&#x27;t you use it for?</li>
+    <li>What will AI do in a year that it can&#x27;t do now? Is that good or bad for you?</li>
+    <li>If you could build anything, what would you build? Who is it for?</li>
+  </ol>
+</section>
+<section>
+  <header><h1>Judge the plan</h1><p>Your group of four</p></header>
+  <p class="lead">Each person tells their plan for next year. The other three ask:</p>
+  <ol class="qs">
+    <li>What&#x27;s good about this plan?</li>
+    <li>Imagine it&#x27;s December 2027, and the plan didn&#x27;t work. Why not?</li>
+    <li>What&#x27;s the first step? When will you do it?</li>
+  </ol>
+</section>
+<section>
+  <header><h1>Visit another group</h1><p>If we have time</p></header>
+  <ol class="steps">
+    <li><div><b>One person stays</b> at your table and explains your boxes.</div></li>
+    <li><div>Everyone else: <b>visit another table</b>. Find a card they put in a different box.</div></li>
+    <li><div>Ask why. If you disagree, say so, and give your reason.</div></li>
+  </ol>
+  <div class="phrases"><span>Why did you put … there?</span><span>When I tried it, …</span><span>I see it differently, because …</span><span>OK, you've changed my mind.</span></div>
+</section>
+<section>
+  <header><h1>Gem Run again</h1><p><a href="https://brettrey.github.io/gem-run/" target="_blank" rel="noopener">brettrey.github.io/gem-run/</a></p></header>
+  <div class="body">
+    <p class="big">Before each round, choose a bot with a partner.</p>
+    <p class="big">Say why it will win.</p>
+    <p class="answer">After the round: were you right? Why did it win, or lose?</p>
+  </div>
+</section>
+<section>
+  <header><h1>Thank you</h1><p>What's next</p></header>
+  <div class="body">
+    <p class="big">Our last class: December 14 (Monday class) or December 16 (Wednesday class).</p>
+    <p class="mid">It's optional. Come if you want to meet me about your work, or to work on your own.</p>
+  </div>
+</section>
+<script>
+  const slides = [...document.querySelectorAll("section")];
+  slides.forEach((s, i) => {
+    const f = document.createElement("p");
+    f.className = "foot";
+    f.innerHTML = "<span>Arrow keys, or tap the right side to go on and the left side to go back.</span><span>" + (i + 1) + " / " + slides.length + "</span>";
+    s.appendChild(f);
+  });
+  let at = 0;
+  function show(n) {
+    at = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle("on", i === at));
+    window.scrollTo(0, 0);
+    history.replaceState(null, "", "#" + (at + 1));
+  }
+  document.addEventListener("keydown", e => {
+    if (["ArrowRight", " ", "PageDown"].includes(e.key)) { e.preventDefault(); show(at + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(at - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+  });
+  document.addEventListener("click", e => {
+    if (e.target.closest("a, button") || String(window.getSelection())) return;
+    show(at + (e.clientX < window.innerWidth / 3 ? -1 : 1));
+  });
+  let tick = null;
+  document.querySelectorAll(".timer button").forEach(b => b.addEventListener("click", () => {
+    const clock = b.parentElement.querySelector(".clock");
+    let left = parseInt(b.dataset.t, 10);
+    clearInterval(tick);
+    clock.classList.remove("done");
+    const draw = () => { clock.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); };
+    draw();
+    tick = setInterval(() => { left -= 1; draw(); if (left <= 0) { clearInterval(tick); clock.textContent = "Switch!"; clock.classList.add("done"); } }, 1000);
+  }));
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

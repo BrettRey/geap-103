@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEAP 103 talk class: what is AI good for?</title>
+<style>
+  :root { --u: min(1vh, 0.5625vw); --ink: #16202e; --muted: #4a5568; --accent: #800020; --rule: #e3dcdf;
+    --chip: #f4eff0; --bg: #ffffff; --you: #1d4e89; --youbg: #eef3f9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg);
+    max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.2rem 4rem; font-size: 1.1rem; line-height: 1.5; }
+  h1 { color: var(--accent); font-size: 1.9rem; line-height: 1.2; }
+  .date { color: var(--muted); margin: 0.3rem 0 1.2rem; }
+  h2 { color: var(--accent); font-size: 1.35rem; margin: 2.2rem 0 0.6rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.2rem; }
+  h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+  p { margin: 0.5rem 0; }
+  ol, ul { padding-left: 1.6rem; margin: 0.5rem 0; }
+  li { margin: 0.35rem 0; }
+  .more, .how { display: block; color: var(--muted); font-size: 0.95rem; }
+  .note { background: var(--chip); border-radius: 0.6rem; padding: 0.7rem 0.9rem; margin: 0.8rem 0; }
+  .note b { color: var(--accent); }
+  .sample { border: 2px solid var(--rule); border-radius: 0.7rem; padding: 0.9rem 1rem; margin: 1rem 0; }
+  .ideas { color: var(--muted); font-size: 0.95rem; }
+  pre { white-space: pre-wrap; font-family: inherit; background: var(--youbg); border-left: 5px solid var(--you); padding: 0.7rem 0.9rem; margin: 0.6rem 0; }
+  button.copy { font: inherit; font-size: 1rem; padding: 0.4rem 0.9rem; border-radius: 0.5rem; border: 2px solid var(--you); background: #fff; color: var(--you); cursor: pointer; }
+  button.copy.ok { background: var(--you); color: #fff; }
+  a { color: var(--you); }
+
+  input { font: inherit; font-size: 1rem; padding: 0.45rem 0.6rem; border: 2px solid var(--rule); border-radius: 0.5rem; width: 100%; background: #fff; }
+  ol.mixer, ol.sorter { list-style: none; padding: 0; }
+  .sq { border: 2px solid var(--rule); border-radius: 0.7rem; padding: 0.7rem 0.8rem; margin: 0.7rem 0; }
+  .sq.done { border-color: var(--you); background: var(--youbg); }
+  .sq .q { font-weight: 600; margin: 0; }
+  .sq .q b, .card b { color: var(--accent); margin-right: 0.3rem; }
+  .sq .more { margin: 0.1rem 0 0.45rem; }
+  .fill { display: grid; gap: 0.35rem; }
+  .warn { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin: 0.35rem 0 0; }
+  .count { position: sticky; bottom: 0; background: #fff; border-top: 2px solid var(--accent); padding: 0.5rem 0; font-weight: 700; }
+  .five { background: var(--accent); color: #fff; border-radius: 0.6rem; padding: 0.7rem 0.9rem; }
+  .saved { color: var(--muted); font-size: 0.9rem; }
+  .card { border-bottom: 1px solid var(--rule); padding: 0.55rem 0; margin: 0; }
+  .card p { margin: 0 0 0.35rem; }
+  .boxes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.35rem; }
+  .boxes button { font: inherit; font-size: 0.9rem; padding: 0.45rem 0.3rem; border: 2px solid var(--rule); border-radius: 0.5rem;
+    background: #fff; color: var(--ink); cursor: pointer; line-height: 1.2; }
+  .boxes button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+</style>
+</head>
+<body>
+<h1>Talk class: what is AI good for?</h1>
+<p class="date">GEAP 103 · Monday, December 7, and Wednesday, December 9</p>
+
+<p>Today you talk a lot, in English, with your classmates. You look back at this term, you test what AI is good for, and you talk about what comes next. You don't need to have made anything.</p>
+<p class="note"><b>Before class:</b> think of a saying from your language, and how to explain it in English. (An English saying: <i>Practice makes perfect.</i>)</p>
+<p class="note"><b>Bring:</b> your phone, charged. One phone in each group needs an AI chat app (Copilot, ChatGPT, Gemini, or another).</p>
+
+<h2>1. Find someone who…</h2>
+<p>Walk around and talk. Ask a classmate a question from a square, then ask more. Type their name and one word to remember what they said. Use each person only once.</p>
+<div class="mixwrap">
+<ol class="mixer">
+<li class="sq" data-i="1"><p class="q"><b>1</b> Find someone who made something this term that they use.</p><p class="more">Ask more: What is it? How often do they use it?</p><div class="fill"><input data-f="name" placeholder="Their name" autocomplete="off"><input data-f="word" placeholder="One word to remember" autocomplete="off"></div><p class="warn" hidden></p></li>
+<li class="sq" data-i="2"><p class="q"><b>2</b> Find someone who saw an AI make a big mistake.</p><p class="more">Ask more: What happened? How did they know?</p><div class="fill"><input data-f="name" placeholder="Their name" autocomplete="off"><input data-f="word" placeholder="One word to remember" autocomplete="off"></div><p class="warn" hidden></p></li>
+<li class="sq" data-i="3"><p class="q"><b>3</b> Find someone who would never let an AI do something.</p><p class="more">Ask more: What? Why not?</p><div class="fill"><input data-f="name" placeholder="Their name" autocomplete="off"><input data-f="word" placeholder="One word to remember" autocomplete="off"></div><p class="warn" hidden></p></li>
+<li class="sq" data-i="4"><p class="q"><b>4</b> Find someone who changed their mind about AI this term.</p><p class="more">Ask more: What did they think before? What changed it?</p><div class="fill"><input data-f="name" placeholder="Their name" autocomplete="off"><input data-f="word" placeholder="One word to remember" autocomplete="off"></div><p class="warn" hidden></p></li>
+<li class="sq" data-i="5"><p class="q"><b>5</b> Find someone who can teach you a word from their language that English doesn&#x27;t have.</p><p class="more">Ask more: What does it mean? When do people say it?</p><div class="fill"><input data-f="name" placeholder="Their name" autocomplete="off"><input data-f="word" placeholder="One word to remember" autocomplete="off"></div><p class="warn" hidden></p></li>
+<li class="sq" data-i="6"><p class="q"><b>6</b> Find someone who has a plan for next year.</p><p class="more">Ask more: Will AI be part of it?</p><div class="fill"><input data-f="name" placeholder="Their name" autocomplete="off"><input data-f="word" placeholder="One word to remember" autocomplete="off"></div><p class="warn" hidden></p></li>
+<li class="sq" data-i="7"><p class="q"><b>7</b> Find someone who thinks AI will change a job they know.</p><p class="more">Ask more: Which job? Better or worse?</p><div class="fill"><input data-f="name" placeholder="Their name" autocomplete="off"><input data-f="word" placeholder="One word to remember" autocomplete="off"></div><p class="warn" hidden></p></li>
+<li class="sq" data-i="8"><p class="q"><b>8</b> Find someone who learned something from a classmate this term.</p><p class="more">Ask more: What was it?</p><div class="fill"><input data-f="name" placeholder="Their name" autocomplete="off"><input data-f="word" placeholder="One word to remember" autocomplete="off"></div><p class="warn" hidden></p></li>
+</ol>
+<p class="five" id="five" hidden><b>Five names!</b> Put your hand up: you choose the bots for the first round of Gem Run at the end of class. Then keep going.</p>
+<p class="count" id="count">Names: 0 of 8</p>
+</div>
+<p class="saved">What you type stays on your phone. Nobody else can see it.</p>
+
+<h2>2. Tell your story three times</h2>
+<p>The best or the worst thing you made this term, or a time you used any AI, anywhere. What did the AI do? You tell it three times, to three new partners, in 4, 3 and 2 minutes. When you listen, ask questions: What did you ask the AI? What went wrong? What would you do next time?</p>
+
+<h2>3. What is AI good for?</h2>
+<p>Count off in your group: person 1 takes cards 1 to 3, person 2 takes 4 to 6, person 3 takes 7 to 9, person 4 takes 10 to 12. Take turns: say which box your card goes in (<b>AI does this well</b>, <b>AI helps, but check it</b>, or <b>Don't trust AI with this</b>) and why. Your reason can come from your life, from someone you know, or “I think …, because …”. The others agree, or argue. One person marks the boxes here.</p>
+<ol class="sorter" id="sorter">
+<li class="card" data-c="1"><p><b>1</b> Explain an email from your landlord <span class="how">Test it: sample A</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="2"><p><b>2</b> Tell you what a letter from an office wants you to do <span class="how">Test it: sample B</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="3"><p><b>3</b> Explain instructions from a clinic <span class="how">Test it: sample C</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="4"><p><b>4</b> Fix the English in a job application <span class="how">Test it: sample D</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="5"><p><b>5</b> Check a monthly budget <span class="how">Test it: sample E</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="6"><p><b>6</b> Translate a saying from your language <span class="how">Test it: your own saying</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="7"><p><b>7</b> Answer a question about your rights as a tenant <span class="how">Talk: how would you check?</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="8"><p><b>8</b> Do your homework for you <span class="how">Talk</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="9"><p><b>9</b> Build a small app or game <span class="how">Talk</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="10"><p><b>10</b> Choose a college program for you <span class="how">Talk</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="11"><p><b>11</b> Help you practise speaking English <span class="how">Talk</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+<li class="card" data-c="12"><p><b>12</b> Tell you if a news story online is true <span class="how">Talk: how would you check?</span></p><div class="boxes"><button type="button" data-b="0">Does it well</button><button type="button" data-b="1">Check it</button><button type="button" data-b="2">Don&#x27;t trust it</button></div></li>
+</ol>
+
+<h2>4. Test it</h2>
+<p>Choose 3 cards from 1 to 5: the ones your group argued about most. Everyone has a job, and you change jobs for every test. The <b>reader</b> reads the sample aloud. The <b>speaker</b> agrees on a question with the group and tells the typist what to type. The <b>typist</b> types only what the speaker says. The <b>checker</b> reads the AI's answer aloud.</p>
+<p>Use the typist's phone. Press <b>Copy</b> under a sample. Open an AI chat app on the same phone, start a new chat, paste the sample, and type the question. Then compare the answer with the sample, and find:</p>
+<ul>
+<li>Something the AI got <b>right</b>.</li>
+<li>Something it <b>left out</b>.</li>
+<li>Something it <b>added</b> that isn't in the sample. (Added isn't always wrong. How could you check?)</li>
+</ul>
+<p class="note"><b>These samples are made up.</b> Never paste your real letters, emails or forms into an AI if they have your name, address or ID numbers on them.</p>
+<div class="sample" id="sample-a">
+  <h3>Sample A: An email from a landlord</h3>
+  <p class="ideas">Stuck? Try: “Explain this email in simple English.” “What do I have to do, and by when?”</p>
+  <pre>From: Dana Morris, Maple Court Apartments
+Subject: Unit 304: repair visit, and your rent next year
+
+Hello,
+
+A plumber will come to fix the kitchen sink in Unit 304 on Tuesday, December 15, between 9 a.m. and 12 p.m. You do not need to be home. If you have a pet, please keep it in a closed room during the visit.
+
+Your new rent starts on March 1: $1,720 a month. (It is $1,680 now.) Parking stays the same: $75 a month.
+
+Your lease ends on February 28. If you plan to move out then, you must tell us in writing by December 31.
+
+Thank you,
+Dana Morris
+Property Manager, Maple Court Apartments</pre>
+  <button type="button" class="copy">Copy sample A</button>
+</div>
+<div class="sample" id="sample-b">
+  <h3>Sample B: A letter from an office</h3>
+  <p class="ideas">Stuck? Try: “What does this letter want me to do, and by when?” “Make me a checklist.”</p>
+  <pre>City of Northfield
+Fair Fare Office
+200 Main Street, Northfield, ON
+
+Reference number: FF-20871-K
+
+Dear applicant,
+
+Thank you for your application for a Fair Fare discount transit pass. We cannot finish your application yet, because some documents are missing. Please send us:
+
+1. A copy of your student card.
+2. A copy of a bill or a bank statement with your name and address on it. It must be dated in the last 3 months.
+
+Send copies only. Do not send original documents. We cannot return them.
+
+Write your reference number on every page.
+
+We must receive your documents by January 20, 2027. If we do not receive them by that date, we will close your application, and you will need to apply again.
+
+You can upload your documents on the Fair Fare page of the City of Northfield website, or mail them to the address above.
+
+Fair Fare Office</pre>
+  <button type="button" class="copy">Copy sample B</button>
+</div>
+<div class="sample" id="sample-c">
+  <h3>Sample C: Instructions from a clinic</h3>
+  <p class="ideas">Stuck? Try: “Explain this in simple English.” “When do I have to stop eating?”</p>
+  <pre>Lakeview Family Clinic
+
+Your blood test
+Thursday, December 17, at 7:40 a.m.
+Lab, room 2B (second floor)
+
+Before your test:
+- Do not eat or drink anything except water for 10 hours before your test. You can drink water.
+- Take your usual medicine, unless your doctor told you not to.
+- Bring your health card. If you do not have a health card yet, call us before your appointment: 555-0142.
+
+If you need to cancel, call us at least 24 hours before your appointment. If you miss your appointment and you did not call, you may have to wait 4 weeks for a new one.</pre>
+  <button type="button" class="copy">Copy sample C</button>
+</div>
+<div class="sample" id="sample-d">
+  <h3>Sample D: A job application</h3>
+  <p class="ideas">Stuck? Try: “Check my English. Keep my meaning.” “Then try: Make this better for a job application.”</p>
+  <pre>Hello, my name is Sam. I want apply for the cashier job in your store. In my country I worked 2 years in my uncle shop, I was helping customers and count the money in the end of the day. I speak Portuguese, Spanish and some English. I can work weekends and evenings. I am student at college so I cannot work Monday morning.</pre>
+  <button type="button" class="copy">Copy sample D</button>
+</div>
+<div class="sample" id="sample-e">
+  <h3>Sample E: A monthly budget</h3>
+  <p class="ideas">Stuck? Try: “How much money is left at the end of the month?” “If I buy a coffee for $4.75 on 20 days a month, how much is left then?”</p>
+  <pre>My money for one month
+
+Money in:
+Part-time job: $1,700
+
+Money out:
+Rent (my share): $850
+Phone: $45
+Transit pass: $110
+Food: $420
+Internet (my share): $30
+Other things: $100</pre>
+  <button type="button" class="copy">Copy sample E</button>
+</div>
+
+<h3>Your own saying</h3>
+<p>Each person: say a saying from your language, and explain what it means in English. Then type it in an AI app on your own phone, in your language, and ask: “What does this saying mean?” You judge: does the AI's answer mean the same thing?</p>
+
+<h2>5. A year from now</h2>
+<p>Talk with a partner in your group.</p>
+<ol>
+<li>Where will you be a year from now? What will you be doing?</li>
+<li>What will you use AI for there? What won&#x27;t you use it for?</li>
+<li>What will AI do in a year that it can&#x27;t do now? Is that good or bad for you?</li>
+<li>If you could build anything, what would you build? Who is it for?</li>
+</ol>
+<p>Then, in your group of four, each person tells their plan, and the other three ask:</p>
+<ol>
+<li>What&#x27;s good about this plan?</li>
+<li>Imagine it&#x27;s December 2027, and the plan didn&#x27;t work. Why not?</li>
+<li>What&#x27;s the first step? When will you do it?</li>
+</ol>
+
+<h2>6. Gem Run again</h2>
+<p>Before each round, choose a bot with a partner and say why it will win. The game: <a href="https://brettrey.github.io/gem-run/">brettrey.github.io/gem-run/</a></p>
+
+<script>
+document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", async () => {
+  const text = b.parentElement.querySelector("pre").innerText;
+  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; b.classList.add("ok"); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector("pre"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected: now copy it"; }
+}));
+
+(() => {
+  const KEY = "geap103-talk:";
+  const get = k => { try { return localStorage.getItem(KEY + k) || ""; } catch (e) { return ""; } };
+  const put = (k, v) => { try { localStorage.setItem(KEY + k, v); } catch (e) {} };
+  const norm = s => s.trim().toLowerCase();
+  const squares = [...document.querySelectorAll(".mixer .sq")];
+  function recount() {
+    let n = 0;
+    const seen = new Set();
+    squares.forEach(sq => {
+      const v = f => sq.querySelector('[data-f="' + f + '"]').value;
+      const name = norm(v("name"));
+      const warn = sq.querySelector(".warn");
+      const msg = name && seen.has(name) ? "You already have this person. Find someone new." : "";
+      if (name) seen.add(name);
+      warn.textContent = msg; warn.hidden = !msg;
+      const ok = name && !msg;
+      sq.classList.toggle("done", !!ok);
+      if (ok) n += 1;
+    });
+    const c = document.getElementById("count");
+    if (c) c.textContent = "Names: " + n + " of " + squares.length;
+    const five = document.getElementById("five");
+    if (five) five.hidden = n < 5;
+  }
+  squares.forEach(sq => sq.querySelectorAll("input").forEach(inp => {
+    const k = "m" + sq.dataset.i + inp.dataset.f;
+    inp.value = get(k);
+    inp.addEventListener("input", () => { put(k, inp.value); recount(); });
+  }));
+  document.querySelectorAll(".sorter .card").forEach(card => {
+    const k = "c" + card.dataset.c;
+    const mark = v => card.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.b === v));
+    mark(get(k));
+    card.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      const v = b.classList.contains("on") ? "" : b.dataset.b;
+      put(k, v); mark(v);
+    }));
+  });
+  recount();
+})();
+
+</script>
+</body>
+</html>
